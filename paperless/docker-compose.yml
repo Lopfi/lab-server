@@ -1,7 +1,8 @@
 services:
-  redis:
-    image: 'redis:7.4'
-    container_name: redis
+  broker:
+    image: docker.io/valkey/valkey:9-alpine
+    restart: unless-stopped
+    container_name: brocker
     healthcheck:
       test:
         - CMD
@@ -14,7 +15,7 @@ services:
     container_name: paperless
     user: '3001:3001'
     depends_on:
-      redis:
+      broker:
         condition: service_healthy
     restart: unless-stopped
     ports:
@@ -28,7 +29,7 @@ services:
       - PAPERLESS_URL=https://papers.rdorst.dev
       - 'PAPERLESS_ADMIN_PASSWORD=${SERVICE_PASSWORD_PAPERLESS}'
       - 'PAPERLESS_ADMIN_USER=${SERVICE_USER_PAPERLESS}'
-      - 'PAPERLESS_REDIS=redis://redis:6379'
+      - 'PAPERLESS_REDIS=redis://broker:6379'
       - 'PAPERLESS_SECRET_KEY=${SERVICE_REALBASE64_64_PAPERLESS}'
     healthcheck:
       test:
