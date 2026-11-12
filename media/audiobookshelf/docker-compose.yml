@@ -26,19 +26,19 @@ volumes:
     driver: local
     driver_opts:
       type: nfs
-      o: 'nfsvers=4,addr=192.168.178.201,rw'
+      o: 'nfsvers=4,addr=10.0.20.10,rw'
       device: ':/mnt/store/server/audiobookshelf/audiobooks'
   config:
     driver: local
     driver_opts:
       type: nfs
-      o: 'nfsvers=4,addr=192.168.178.201,rw'
+      o: 'nfsvers=4,addr=10.0.20.10,rw'
       device: ':/mnt/store/server/audiobookshelf/config'
   metadata:
     driver: local
     driver_opts:  
       type: nfs
-      o: 'nfsvers=4,addr=192.168.178.201,rw'
+      o: 'nfsvers=4,addr=10.0.20.10,rw'
       device: ':/mnt/store/server/audiobookshelf/metadata'
 networks:
   caddy:
