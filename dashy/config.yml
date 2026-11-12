@@ -11,7 +11,7 @@ sections:
       - title: Truenas
         description: NAS Management
         icon: fas fa-hdd
-        url: http://http://192.168.178.201
+        url: http://http://10.0.20.10
       - title: Vaultwarden
         description: Password Manager
         icon: fas fa-key
@@ -55,7 +55,7 @@ sections:
       - title: Dockge Truenas
         description: Docker Compose on Truenas
         icon: fab fa-docker
-        url: http://192.168.178.201:31014/
+        url: http://10.0.20.10:31014/
       - title: Home Assistant
         description: Home Automation
         icon: fas fa-home
@@ -108,6 +108,10 @@ sections:
         description: Convert images to SVG paths
         icon: fas fa-vector-square
         url: https://pixel-to-path.com/
+      - title: Freesets
+        description: Free Assets
+        icon: pen
+        url: https://freesets.dev/
   - name: Infos
     icon: fas fa-info-circle
     widgets:

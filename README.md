@@ -54,6 +54,9 @@ https://github.com/IT-BAER/proxmorph?tab=readme-ov-file
 - [ ] Calibre-web automated
 - [ ] Kurrier
 - [x] dashy
+- [ ] glance
+- [ ] mailarchiver
+
 
 ## Arr
 - [ ] MyDia
