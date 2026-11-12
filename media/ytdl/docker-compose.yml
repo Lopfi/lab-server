@@ -1,0 +1,62 @@
+services:
+    ytdl_material:
+        environment: 
+            ytdl_mongodb_connection_string: 'mongodb://ytdl-mongo-db:27017'
+            ytdl_use_local_db: 'false'
+            write_ytdl_config: 'true'
+        restart: always
+        depends_on:
+            - ytdl-mongo-db
+        volumes:
+            - ytdl-appdata:/app/appdata
+            - type: volume
+              source: ytdl-audio
+              target: /app/audio
+              volume:
+                nocopy: true
+            - type: volume
+              source: ytdl-video
+              target: /app/video
+              volume:
+                nocopy: true
+            - type: volume
+              source: ytdl-subscriptions
+              target: /app/subscriptions
+              volume:
+                nocopy: true
+            - ytdl-users:/app/users
+        ports:
+            - "3015:17442"
+        image: tzahi12345/youtubedl-material:latest
+    ytdl-mongo-db:
+        # If you are using a Raspberry Pi, use mongo:4.4.18
+        image: mongo:4
+        logging:
+            driver: "none"          
+        container_name: mongo-db
+        restart: always
+        volumes:
+            - ytdl-db:/data/db
+
+volumes:
+  ytdl-appdata:
+  ytdl-users:
+  ytdl-db:
+  ytdl-audio:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: 'nfsvers=4,addr=10.0.20.10,rw'
+      device: ':/mnt/slow/media/import/audio'
+  ytdl-video:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: 'nfsvers=4,addr=10.0.20.10,rw'
+      device: ':/mnt/slow/media/import/video'
+  ytdl-subscriptions:
+    driver: local
+    driver_opts:
+      type: nfs
+      o: 'nfsvers=4,addr=10.0.20.10,rw'
+      device: ':/mnt/slow/media/import/subscriptions'
